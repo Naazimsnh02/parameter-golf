@@ -1,0 +1,20 @@
+{
+  "name": "CacheMoney v2: CMS N-gram + Complementary TTT + Interpolated Multi-Order Blending",
+  "author": "naazimsnh02",
+  "github_id": "naazimsnh02",
+  "blurb": "Count-Min Sketch (3-hash) n-gram cache (orders 2-24) with interpolated multi-order blending (replaces greedy backoff) + complementary-weighted score-first TTT + adaptive per-token temperature + phrase cache (7 lengths) + duplicate document boosting + online alpha calibration. Combined TTT->N-gram pipeline: TTT improves neural base, then CMS n-gram + phrase cache rescores. Built on PR #549 stack (LeakyReLU(0.5)^2, BigramHash(2048), XSA4, Partial RoPE, LN Scale, VE128, EMA, Parallel Muon, FP16+lzma).",
+  "date": "2026-03-28",
+  "val_loss": null,
+  "val_bpb": null,
+  "bytes_total": null,
+  "gpu": "8xH100 SXM",
+  "num_seeds": 3,
+  "novelty": [
+    "Count-Min Sketch (3-hash) for n-gram collision reduction",
+    "Interpolated multi-order blending (all orders weighted by confidence, not greedy backoff)",
+    "Complementary-weighted TTT (downweights n-gram-easy tokens during test-time training)",
+    "Adaptive per-token temperature (entropy-gated T=0.70-0.95)",
+    "Combined TTT->N-gram eval pipeline",
+    "Extended n-gram order 24 with 7-length phrase cache"
+  ]
+}
